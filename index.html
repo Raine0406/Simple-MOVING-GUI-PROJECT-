@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nihaha Bouncing Balls</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="controls">
+    <select id="modeSelect" style="background: #4ade80; color: #052e16;">
+      <option value="cage">🛑 Cage Mode</option>
+      <option value="cannon">🔫 Cannon Mode</option>
+    </select>
+
+    <select id="shapeSelect">
+      <option value="circle">⚪ Circle</option>
+      <option value="3">🔺 Triangle</option>
+      <option value="4">🟧 Square</option>
+      <option value="5">⬠ Pentagon</option>
+      <option value="6">⬡ Hexagon</option>
+      <option value="8" selected>🛑 Octagon</option>
+      <option value="12">🟣 Dodecagon</option>
+    </select>
+    
+    <button id="spawn">🎈 Spawn</button>
+    <button id="delete">💥 Delete</button>
+    <button id="nuke">☢️ Reset</button>
+    <button id="shakeToggle">📳 Shake: ON</button>
+    
+    <!-- NEW: Separate Volume Sliders -->
+    <div style="display: flex; align-items: center; gap: 2px; padding: 0 5px; font-size: 12px;" title="BGM Volume">
+      <span>🎵</span>
+      <input type="range" id="bgmVolume" min="0" max="1" step="0.05" value="0.3" style="width: 50px;">
+    </div>
+    <div style="display: flex; align-items: center; gap: 2px; padding: 0 5px; font-size: 12px;" title="SFX Volume">
+      <span>🔊</span>
+      <input type="range" id="sfxVolume" min="0" max="1" step="0.05" value="0.5" style="width: 50px;">
+    </div>
+
+    <button id="hideUi">👁️ Hide UI</button>
+    <span id="count">Balls: 0</span>
+  </div>
+
+  <div id="scoreBoard">
+    <div>Score: <span id="escapeCount" style="color: #f9a8d4;">0</span></div>
+    <div>Best: <span id="highScoreCount" style="color: #22d3ee;">0</span></div>
+  </div>
+
+  <div id="fpsCounter">FPS: 0</div>
+
+  <div id="nameSignature">
+    Created by: Justine Raine M. Duran
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="hint">
+    <kbd>Mouse</kbd> Aim · <kbd>A/D</kbd> or <kbd>←/→</kbd> Move Cannon<br>
+    <kbd>Click</kbd> Shoot · <kbd>S</kbd> spawn · <kbd>D</kbd> delete · <kbd>N</kbd> Reset · <kbd>K</kbd> Shake · <kbd>H</kbd> Hide UI
+  </div>
+
+  <script src="controls.js"></script>
+</body>
+</html>
